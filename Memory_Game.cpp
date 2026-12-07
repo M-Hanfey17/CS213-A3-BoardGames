@@ -73,10 +73,20 @@ std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
 }
 
 // THIS is the whole idea of the game:
-// the real board stays as it is, but the matrix sent to the screen
-// has '?' in every cell, so nobody can see where X and O are.
+// the real board stays as it is, but in the matrix sent to the screen
+// every PLAYED cell shows '?' instead of its X/O,
+// so you can see WHERE marks were played, but not WHAT they are.
+// Empty cells stay empty.
 std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const {
-    std::vector<std::vector<char>> hidden(rows, std::vector<char>(columns, '?'));
+    std::vector<std::vector<char>> hidden = board;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+            if (hidden[i][j] != BLANK) {
+                hidden[i][j] = '?';
+            }
+        }
+    }
     return hidden;
 }
 

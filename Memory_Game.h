@@ -32,8 +32,9 @@ public:
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
-    // Returns a copy of the board where every cell is '?',
-    // so the players must remember where X and O were played.
+    // Returns a copy of the board where every PLAYED cell is '?'
+    // (empty cells stay empty), so the players can see where marks
+    // were played but must remember whether each one is X or O.
     std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
