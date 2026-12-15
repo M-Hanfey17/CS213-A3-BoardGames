@@ -2,6 +2,10 @@
 #include "XO_Game.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
+#include "FiveByFive_Game.h"
+#include "Word_Game.h"
+#include "Diamond_Game.h"
+#include "Misere_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -33,6 +37,42 @@ void play_memory() {
     game.run();
 }
 
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFiveUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_word() {
+    auto ui = std::make_shared<WordUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -41,6 +81,10 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
             << "3. Memory Tic-Tac-Toe\n"
+            << "4. 5x5 Tic-Tac-Toe\n"
+            << "5. Word Tic-Tac-Toe\n"
+            << "6. Diamond Tic-Tac-Toe\n"
+            << "7. Misere Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -62,6 +106,18 @@ int main() {
             break;
         case 3:
             play_memory();
+            break;
+        case 4:
+            play_five_by_five();
+            break;
+        case 5:
+            play_word();
+            break;
+        case 6:
+            play_diamond();
+            break;
+        case 7:
+            play_misere();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
