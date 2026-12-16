@@ -9,6 +9,8 @@
 #include <iostream>
 #include <limits>
 #include <memory>
+#include "Infinity_Game.h"
+
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -72,6 +74,15 @@ void play_misere() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_infinity() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 int main() {
     while (true) {
@@ -85,6 +96,7 @@ int main() {
             << "5. Word Tic-Tac-Toe\n"
             << "6. Diamond Tic-Tac-Toe\n"
             << "7. Misere Tic-Tac-Toe\n"
+            << "8. Infinity Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -119,7 +131,12 @@ int main() {
         case 7:
             play_misere();
             break;
-        default:
+        case 8:
+            play_infinity();
+            break;
+
+        
+            default:
             std::cout << "Invalid choice. Try again.\n";
             break;
         }
