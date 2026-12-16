@@ -1,5 +1,6 @@
 #include "Pyramid_Game.h"
 #include <iostream>
+#include <limits>
 
 // ==================== PyramidBoard ====================
 
@@ -62,47 +63,56 @@ std::unique_ptr<bgf::Board<char>> PyramidBoard::clone() const {
     return std::make_unique<PyramidBoard>(*this);
 }
 
-void PyramidBoard::undo_move(const bgf::Move<char>& move) {
+bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     if (in_bounds(x, y) && board[x][y] != ' ' && board[x][y] != '#') {
         board[x][y] = ' ';
         n_moves--;
+        return true;
     }
+    return false;
 }
 
 // ==================== PyramidConsoleUI ====================
 
-std::vector<std::unique_ptr<bgf::Player<char>>> PyramidConsoleUI::setup_players() {
-    std::vector<std::unique_ptr<bgf::Player<char>>> players;
-    char symbols[2] = {'X', 'O'};
+PyramidConsoleUI::PyramidConsoleUI()
+    : bgf::ConsoleUI<char>(3) {}
 
-    for (int i = 0; i < 2; ++i) {
-        std::string name;
+std::array<std::shared_ptr<bgf::Player<char>>, 2> PyramidConsoleUI::setup_players() {
+    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
+        std::string name = prompt_player_name(label);
         int choice;
 
-        std::cout << "Enter Player " << (i + 1) << " (" << symbols[i] << ") name: ";
-        std::cin >> name;
-
-        std::cout << "Choose Player " << (i + 1) << " type:\n"
-                  << "1. Human\n"
-                  << "2. Random Computer\n"
-                  << "Choice: ";
-        std::cin >> choice;
+        std::cout << "Choose " << label << " type (1 = Human, 2 = Random Computer): ";
+        while (!(std::cin >> choice) || (choice != 1 && choice != 2)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid choice. Enter 1 or 2: ";
+        }
 
         if (choice == 2) {
-            players.push_back(std::make_unique<bgf::RandomPlayer<char>>(name, symbols[i]));
-        } else {
-            players.push_back(std::make_unique<bgf::Player<char>>(name, symbols[i]));
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         }
-    }
+        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+    };
 
-    return players;
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')
+    };
 }
 
-bgf::Move<char> PyramidConsoleUI::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> PyramidConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
-    std::cout << player.get_name() << " (" << player.get_symbol() << "), enter row and column (x y): ";
-    std::cin >> x >> y;
+    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+              << "), enter row and column (x y): ";
+
+    if (!(std::cin >> x >> y)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return std::nullopt;
+    }
+
     return bgf::Move<char>(x, y, player.get_symbol());
 }
