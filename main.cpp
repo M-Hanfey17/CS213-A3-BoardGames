@@ -6,11 +6,12 @@
 #include "Word_Game.h"
 #include "Diamond_Game.h"
 #include "Misere_Game.h"
+#include "Infinity_Game.h"
+#include "SUS_Game.h"
+#include "FourInARow_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
-#include "Infinity_Game.h"
-
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -74,6 +75,7 @@ void play_misere() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
 void play_infinity() {
     auto ui = std::make_shared<InfinityConsoleUI>();
     auto board = std::make_shared<InfinityBoard>();
@@ -83,22 +85,41 @@ void play_infinity() {
     game.run();
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "2. Numerical Tic-Tac-Toe\n"
-            << "3. Memory Tic-Tac-Toe\n"
-            << "4. 5x5 Tic-Tac-Toe\n"
-            << "5. Word Tic-Tac-Toe\n"
-            << "6. Diamond Tic-Tac-Toe\n"
-            << "7. Misere Tic-Tac-Toe\n"
-            << "8. Infinity Tic-Tac-Toe\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+                  << "   FCAI Board Games Menu\n"
+                  << "==============================\n"
+                  << "1. Classic X-O (3x3)\n"
+                  << "2. Numerical Tic-Tac-Toe\n"
+                  << "3. Memory Tic-Tac-Toe\n"
+                  << "4. 5x5 Tic-Tac-Toe\n"
+                  << "5. Word Tic-Tac-Toe\n"
+                  << "6. Diamond Tic-Tac-Toe\n"
+                  << "7. Misere Tic-Tac-Toe\n"
+                  << "8. Infinity Tic-Tac-Toe\n"
+                  << "9. SUS Tic-Tac-Toe\n"
+                  << "10. Four-in-a-row\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -134,9 +155,13 @@ int main() {
         case 8:
             play_infinity();
             break;
-
-        
-            default:
+        case 9:
+            play_sus();
+            break;
+        case 10:
+            play_four_in_a_row();
+            break;
+        default:
             std::cout << "Invalid choice. Try again.\n";
             break;
         }
