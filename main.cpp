@@ -9,6 +9,8 @@
 #include "Infinity_Game.h"
 #include "SUS_Game.h"
 #include "FourInARow_Game.h"
+#include "FourByFour_Game.h"
+#include "Pyramid_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -103,6 +105,24 @@ void play_four_in_a_row() {
     game.run();
 }
 
+void play_four_by_four() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -118,6 +138,8 @@ int main() {
                   << "8. Infinity Tic-Tac-Toe\n"
                   << "9. SUS Tic-Tac-Toe\n"
                   << "10. Four-in-a-row\n"
+                  << "11. 4x4 Tic-Tac-Toe\n"
+                  << "12. Pyramid Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -160,6 +182,12 @@ int main() {
             break;
         case 10:
             play_four_in_a_row();
+            break;
+        case 11:
+            play_four_by_four();
+            break;
+        case 12:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
